@@ -1,9 +1,10 @@
+import javax.swing.text.FlowView;
 import java.util.Scanner;
 
 public class Main {
 
         // Player stat definitions
-        static int playerHealth = 20;
+        static int playerHealth = 10;
         static String healthBar = "██████████";
         static boolean male = true;
         static String playerName = "Rudyard";
@@ -86,10 +87,9 @@ public class Main {
         displayStats();
 
         System.out.println("Hmm, " + ansiBold + playerName + ansiReset + ". That does sound right.");
-        System.out.println();
 
-        question = "That has a very masculine feel, doesn't it? \n" + ansiBold + "1)" + ansiReset + " Yes, it does. \n" + ansiBold + "2)" + ansiReset + " Not at all.";
-        result = displayQuestion();
+        question = "That has a very masculine feel, doesn't it?";
+        result = displayQuestion(2,"Yes, it does.", "Not at all.", "", "");
 
         switch (result) {
             case 1:
@@ -100,62 +100,62 @@ public class Main {
         }
 
         displayStats();
-        question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, is it your self-determination or your trust in guidance that keeps you going? \n\n" + ansiBold + "1)" + ansiReset + " Self-determination \n" + ansiBold + "2)" + ansiReset + " Trust";
-        result = displayQuestion();
+        question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, what keep you going?";
+        result = displayQuestion(2,"Your self-determination", "Trust in guidance", "", "");
 
         switch (result) {
             case 1:
                 tenacity = tenacity + 1;
                 displayStats();
-                System.out.println("(✦ +1 tenacity ✦)");
+                System.out.println("[✦ +1 Tenacity ✦]");
                 System.out.println();
                 break;
             case 2:
                 belief = belief + 1;
                 displayStats();
-                System.out.println("(✦ +1 belief ✦)");
+                System.out.println("[✦ +1 Belief ✦]");
                 System.out.println();
                 break;
         }
 
-        question = "You have always had some sense of assurance in the direction you walk, even on the most difficult roads. Is it that though, or is your judgment setting the course? \n\n" + ansiBold + "1)" + ansiReset + " Assurance \n" + ansiBold + "2)" + ansiReset + " Judgment";
-        result = displayQuestion();
+        question = "You have always had some sense of assurance in the direction you walk, even on the most difficult roads. Is it that though, or is your judgment setting the course?";
+        result = displayQuestion(2,"Assurance", "Judgment", "", "");
 
         switch (result) {
             case 1:
                 belief = belief + 1;
                 displayStats();
-                System.out.println("(✦ +1 belief ✦)");
+                System.out.println("[✦ +1 Belief ✦]");
                 System.out.println();
                 break;
             case 2:
                 discernment = discernment + 1;
                 displayStats();
-                System.out.println("(✦ +1 discernment ✦)");
+                System.out.println("[✦ +1 Discernment ✦]");
                 System.out.println();
                 break;
         }
 
-        question = "Even when your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking? \n\n" + ansiBold + "1)" + ansiReset + " Perception \n" + ansiBold + "2)" + ansiReset + " Persistence";
-        result = displayQuestion();
+        question = "Even when your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking?";
+        result = displayQuestion(2,"Perception", "Persistence", "", "");
 
         switch (result) {
             case 1:
                 discernment = discernment + 1;
                 displayStats();
-                System.out.println("(✦ +1 discernment ✦)");
+                System.out.println("[✦ +1 Discernment ✦]");
                 System.out.println();
                 break;
             case 2:
                 tenacity = tenacity + 1;
                 displayStats();
-                System.out.println("(✦ +1 tenacity ✦)");
+                System.out.println("[✦ +1 Tenacity ✦]");
                 System.out.println();
                 break;
         }
 
-        question = "That is enough introspection for this time of night, lest you get too tired to continue. Maybe it is best that you find a place to take a rest though.\n\n" + ansiBold + "1)" + ansiReset + " Push on anyway (tenacity) \n" + ansiBold + "2)" + ansiReset + " Stop and rest";
-        result = displayQuestion();
+        question = "That is enough introspection for this time of night, lest you get too tired to continue. Maybe it is best that you find a place to take a rest though.";
+        result = displayQuestion(2,"Push on anyway [Tenacity]", "Stop and rest", "", "");
 
         switch (result) {
             case 1:
@@ -166,9 +166,11 @@ public class Main {
                     System.out.println();
                     checkStatus();
                 } else {
-                    playerHealth = playerHealth - 20;
+                    loseHealth(20);
                     displayStats();
-                    System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through (✦ -20 health ✦).");
+                    System.out.println("[✦ -20 Health ✦]");
+                    System.out.println();
+                    System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through).");
                     System.out.println();
                     checkStatus();
                 }
@@ -181,12 +183,35 @@ public class Main {
         }
     }
 
-    public static int displayQuestion() {
+    public static int displayQuestion(int choiceMax,String choice1, String choice2, String choice3, String choice4) {
 
         choice = 0;
 
         while (choice < 1 || choice > choiceMax) {
             System.out.println(question);
+            System.out.println();
+            System.out.println("──────────────────────");
+
+            if (choiceMax >= 1) {
+                System.out.print(ansiBold + "⟦1⟧ " + ansiReset);
+                System.out.println(choice1);
+            }
+
+            if (choiceMax >= 2 && choice <= choiceMax) {
+                System.out.print(ansiBold + "⟦2⟧ " + ansiReset);
+                System.out.println(choice2);
+            }
+
+            if (choiceMax >= 3 && choice <= choiceMax) {
+                System.out.print(ansiBold + "⟦3⟧ " + ansiReset);
+                System.out.println(choice3);
+            }
+
+            if (choiceMax == 4 && choice <= choiceMax) {
+                System.out.print(ansiBold + "⟦4⟧ " + ansiReset);
+                System.out.println(choice4);
+            }
+            System.out.println("──────────────────────");
 
             if (scanner.hasNextInt()) {
                 choice = scanner.nextInt();
@@ -229,6 +254,19 @@ public class Main {
         System.out.println();
     }
 
+    public static void loseHealth(int changedHealth) {
+        playerHealth = playerHealth - changedHealth;
+        if (playerHealth <= 0) {
+            playerHealth = 0;
+        }
+    }
+    public static void gainHealth(int changedHealth) {
+        playerHealth = playerHealth + changedHealth;
+        if (playerHealth >= 100) {
+            playerHealth = 100;
+        }
+    }
+
     public static void changeHealthBar (){
 
         if (playerHealth == 100) {
@@ -266,8 +304,8 @@ public class Main {
     public static void checkStatus() {
 
         if (distance == 15) {
-            question = "Well, you to appear to have finally made it...\n\n" + ansiBold + "1)" + ansiReset + " Win";
-            result = displayQuestion();
+            question = "Well, you to appear to have finally made it...";
+            result = displayQuestion(1,"Win", "", "", "");
 
             switch (result) {
                 case 1:
