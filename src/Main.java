@@ -96,7 +96,6 @@ public class Main {
             case 2:
                 male = false;
                 playerHealth = playerHealth - 30;
-                healthBar = changeHealthBar(playerHealth, healthBar);
                 break;
         }
 
@@ -168,8 +167,7 @@ public class Main {
                 } else {
                     playerHealth = playerHealth - 20;
                     displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
-                    System.out.println("(✦ -20 health ✦)");
-                    System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through.");
+                    System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through (✦ -20 health ✦).");
                     System.out.println();
                 }
                 break;
@@ -217,7 +215,7 @@ public class Main {
     public static void displayStats(int playerHealth, String healthBar, int tenacity, int belief, int discernment, String ansiBold, String ansiReset){
 
         clearScreen();
-        changeHealthBar(playerHealth, healthBar);
+        healthBar = changeHealthBar(playerHealth, healthBar);
         System.out.println("╔═══════════════════════╗");
         System.out.println(ansiBold + "  Traits: " + ansiReset + "T-" + tenacity + ", B-" + belief + ", D-" + discernment);
         System.out.println(ansiBold + "  Standing: " + ansiReset + "[────●────]");
