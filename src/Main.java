@@ -20,6 +20,8 @@ public class Main {
         //Game Logic
         String ansiReset = "\u001B[0m";
         String ansiBold = "\u001b[1m";
+        String ansiHide = "\033[?25l";
+        String ansiShow = "\033[?25h";
         String[] fractions = {"▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"};
         int choice = 0;
         int choiceMax = 2;
@@ -30,6 +32,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         //Launch animation
+        System.out.print(ansiHide);
         System.out.println("⊹⊱─────────────⊰⊹");
         System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
         System.out.println("⊹⊱─────────────⊰⊹");
@@ -71,8 +74,9 @@ public class Main {
         scanner.nextLine();
 
         //Story introduction
-        displayStats(playerHealth, healthBar, tenacity, belief, discernment,ansiBold, ansiReset);
+        displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
 
+        System.out.println(ansiShow);
         System.out.println();
         System.out.println("It's dark, and you have been walking for so long through the silent night. As you take one more tired step, you hear distant noises that start to sound like faint memories.");
         System.out.println();
@@ -82,7 +86,7 @@ public class Main {
         playerName = scanner.nextLine();
         System.out.println();
 
-        displayStats(playerHealth, healthBar, tenacity, belief, discernment,ansiBold, ansiReset);
+        displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
 
         System.out.println("Hmm, " + ansiBold + playerName + ansiReset + ". That does sound right.");
         System.out.println();
