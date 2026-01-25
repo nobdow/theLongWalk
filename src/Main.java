@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Main {
 
         // Player stat definitions
-        static int playerHealth = 10;
+        static int playerHealth = 100;
         static String healthBar = "██████████";
         static boolean male = true;
         static String playerName = "Rudyard";
@@ -12,6 +12,9 @@ public class Main {
         static int belief = 1;
         static int discernment = 1;
         static int love = 50;
+
+        //Player inventory
+        static int rations = 1;
 
         //Game Logic
         static String ansiReset = "\u001B[0m";
@@ -23,7 +26,7 @@ public class Main {
         static int choiceMax = 2;
         static int result = 0;
         static String question = "";
-        static int distance = 14;
+        static int distance = 0;
 
         static Scanner scanner = new Scanner(System.in);
 
@@ -108,13 +111,11 @@ public class Main {
                 tenacity = tenacity + 1;
                 displayStats();
                 System.out.println("[✦ +1 Tenacity ✦]");
-                System.out.println();
                 break;
             case 2:
                 belief = belief + 1;
                 displayStats();
                 System.out.println("[✦ +1 Belief ✦]");
-                System.out.println();
                 break;
         }
 
@@ -126,13 +127,11 @@ public class Main {
                 belief = belief + 1;
                 displayStats();
                 System.out.println("[✦ +1 Belief ✦]");
-                System.out.println();
                 break;
             case 2:
                 discernment = discernment + 1;
                 displayStats();
                 System.out.println("[✦ +1 Discernment ✦]");
-                System.out.println();
                 break;
         }
 
@@ -144,13 +143,11 @@ public class Main {
                 discernment = discernment + 1;
                 displayStats();
                 System.out.println("[✦ +1 Discernment ✦]");
-                System.out.println();
                 break;
             case 2:
                 tenacity = tenacity + 1;
                 displayStats();
                 System.out.println("[✦ +1 Tenacity ✦]");
-                System.out.println();
                 break;
         }
 
@@ -163,23 +160,62 @@ public class Main {
                     distance = distance + 1;
                     displayStats();
                     System.out.println("You walk for a few more hours before you see a beautiful sunrise cresting the mountains to the East.");
-                    System.out.println();
                     checkStatus();
                 } else {
                     loseHealth(20);
                     displayStats();
-                    System.out.println("[✦ -20 Health ✦]");
-                    System.out.println();
                     System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through).");
                     System.out.println();
+                    System.out.println("[✦ -20 Health ✦]");
                     checkStatus();
                 }
                 break;
             case 2:
                 displayStats();
                 System.out.println("You step aside from the road to rest under a large tree. After a few hours of sleep you wake to a beautiful sunrise cresting the mountains to the East.");
-                System.out.println();
                 break;
+        }
+
+        question = "Rummaging through your backpack, you find your last pack of rations. Do you...";
+        result = displayQuestion(3,"Eat it now and start walking", "Look around for another option [Discernment]", "Push on without eating", "");
+
+        switch (result) {
+            case 1:
+                distance = distance + 1;
+                rations = 0;
+                displayStats();
+                System.out.println("After quickly finishing off the remaining food, you depart attempting to make progress before the sun gets too high.");
+                checkStatus();
+                break;
+            case 2:
+                if (discernment == 3) {
+                    distance = distance + 1;
+                    displayStats();
+                    System.out.println("Looking around you spot a bush with little red berries. Remembering these are safe to eat if they are fully ripe, they make for a great breakfast while walking.");
+                    checkStatus();
+                } else if (discernment == 2) {
+                    loseHealth(10);
+                    displayStats();
+                    System.out.println("Looking around you spot a bush with little red berries but you do not remembering if they are safe to eat so you just start walking although you feel the pains of hunger.");
+                    System.out.println();
+                    System.out.println("[✦ -10 Health ✦]");
+                    checkStatus();
+                } else {
+                    loseHealth(20);
+                    displayStats();
+                    System.out.println("Looking around you spot a bush with little red berries but you do not remember if they are safe to eat. Feeling the pains of hunger you try both the ripe and unripe ones anyway but they cause serious stomach distress.");
+                    System.out.println();
+                    System.out.println("[✦ -20 Health ✦]");
+                    checkStatus();                }
+                break;
+            case 3:
+                loseHealth(10);
+                distance = distance + 1;
+                displayStats();
+                System.out.println("Getting going, you try to cover some distance before the sun gets too high but you feel the pains of hunger as you walk.");
+                System.out.println();
+                System.out.println("[✦ -10 Health ✦]");
+                checkStatus();
         }
     }
 
@@ -188,6 +224,7 @@ public class Main {
         choice = 0;
 
         while (choice < 1 || choice > choiceMax) {
+            System.out.println();
             System.out.println(question);
             System.out.println();
             System.out.println("──────────────────────");
