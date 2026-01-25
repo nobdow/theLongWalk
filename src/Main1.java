@@ -2,32 +2,31 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) throws InterruptedException {
-
         // Player stat definitions
-        int playerHealth = 100;
-        String healthBar = "██████████";
-        int playerLevel = 1;
-        boolean male = true;
-        String playerName = "Rudyard";
-        int tenacity = 1;
-        int belief = 1;
-        int discernment = 1;
-        int love = 50;
+        static int playerHealth = 100;
+        static String healthBar = "██████████";
+        static boolean male = true;
+        static String playerName = "Rudyard";
+        static int tenacity = 1;
+        static int belief = 1;
+        static int discernment = 1;
+        static int love = 50;
 
 //        D vs T - Even when  your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking?
 
         //Game Logic
-        String ansiReset = "\u001B[0m";
-        String ansiBold = "\u001b[1m";
-        String ansiHide = "\033[?25l";
-        String ansiShow = "\033[?25h";
-        String[] fractions = {"▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"};
-        int choice = 0;
-        int choiceMax = 2;
-        int result = 0;
-        String question = "";
-        int destination = 0;
+        static String ansiReset = "\u001B[0m";
+        static String ansiBold = "\u001b[1m";
+        static String ansiHide = "\033[?25l";
+        static String ansiShow = "\033[?25h";
+        static String[] fractions = {"▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"};
+        static int choice = 0;
+        static int choiceMax = 2;
+        static int result = 0;
+        static String question = "";
+        static int distance = 0;
+
+    public static void main(String[] args) throws InterruptedException {
 
         Scanner scanner = new Scanner(System.in);
 
@@ -74,7 +73,7 @@ public class Main {
         scanner.nextLine();
 
         //Story introduction
-        displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+        displayStats();
 
         System.out.print(ansiShow);
         System.out.println("It's dark, and you have been walking for so long through the silent night. As you take one more tired step, you hear distant noises that start to sound like faint memories.");
@@ -85,7 +84,7 @@ public class Main {
         playerName = scanner.nextLine();
         System.out.println();
 
-        displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+        displayStats();
 
         System.out.println("Hmm, " + ansiBold + playerName + ansiReset + ". That does sound right.");
         System.out.println();
@@ -102,20 +101,20 @@ public class Main {
                 break;
         }
 
-        displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+        displayStats();
         question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, is it your self-determination or your trust in guidance that keeps you going? \n\n" + ansiBold + "1)" + ansiReset + " Self-determination \n" + ansiBold + "2)" + ansiReset + " Trust";
         result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
 
         switch (result) {
             case 1:
                 tenacity = tenacity + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 tenacity ✦)");
                 System.out.println();
                 break;
             case 2:
                 belief = belief + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 belief ✦)");
                 System.out.println();
                 break;
@@ -127,13 +126,13 @@ public class Main {
         switch (result) {
             case 1:
                 belief = belief + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 belief ✦)");
                 System.out.println();
                 break;
             case 2:
                 discernment = discernment + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 discernment ✦)");
                 System.out.println();
                 break;
@@ -145,13 +144,13 @@ public class Main {
         switch (result) {
             case 1:
                 discernment = discernment + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 discernment ✦)");
                 System.out.println();
                 break;
             case 2:
                 tenacity = tenacity + 1;
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("(✦ +1 tenacity ✦)");
                 System.out.println();
                 break;
@@ -163,19 +162,19 @@ public class Main {
         switch (result) {
             case 1:
                 if (tenacity > 1) {
-                    destination = destination + 1;
-                    displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                    distance = distance + 1;
+                    displayStats();
                     System.out.println("You walk for a few more hours before you see a beautiful sunrise cresting the mountains to the East.");
                     System.out.println();
                 } else {
                     playerHealth = playerHealth - 20;
-                    displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                    displayStats();
                     System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through (✦ -20 health ✦).");
                     System.out.println();
                 }
                 break;
             case 2:
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("You step aside from the road to rest under a large tree. After a few hours of sleep you wake to a beautiful sunrise cresting the mountains to the East.");
                 System.out.println();
                 break;
@@ -200,13 +199,13 @@ public class Main {
                 } else if (choice == 4 && choice <= choiceMax) {
 
                 } else {
-                    displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                    displayStats();
                     System.out.println("Hmm... that is not clear.");
                     choice = 0;
                 }
 
             } else {
-                displayStats(playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+                displayStats();
                 System.out.println("Hmm... that is not clear.");
                 scanner.next();
 
@@ -215,7 +214,7 @@ public class Main {
         return choice;
     }
 
-    public static void displayStats(int playerHealth, String healthBar, int tenacity, int belief, int discernment, String ansiBold, String ansiReset){
+    public static void displayStats(){
 
         clearScreen();
         healthBar = changeHealthBar(playerHealth, healthBar);
@@ -261,5 +260,13 @@ public class Main {
         System.out.print("\033[2J");
         System.out.flush();
     }
+
+//    public static void checkStatus() {
+//
+//        if (distance == 15) {
+//            question = "That is enough introspection for this time of night, lest you get too tired to continue. Maybe it is best that you find a place to take a rest though.\n\n" + ansiBold + "1)" + ansiReset + " Push on anyway (tenacity) \n" + ansiBold + "2)" + ansiReset + " Stop and rest";
+//            result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, tenacity, belief, discernment, ansiBold, ansiReset);
+//        }
+//    }
 
 }
