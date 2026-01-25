@@ -217,6 +217,7 @@ public class Main {
     public static void displayStats(int playerHealth, String healthBar, int tenacity, int belief, int discernment, String ansiBold, String ansiReset){
 
         clearScreen();
+        changeHealthBar(playerHealth, healthBar);
         System.out.println("╔═══════════════════════╗");
         System.out.println(ansiBold + "  Traits: " + ansiReset + "T-" + tenacity + ", B-" + belief + ", D-" + discernment);
         System.out.println(ansiBold + "  Standing: " + ansiReset + "[────●────]");
