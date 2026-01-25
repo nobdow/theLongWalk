@@ -2,10 +2,11 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         // Player stat definitions
         int playerHealth = 100;
+        String healthBar = "██████████";
         int playerLevel = 1;
         boolean male = true;
         String playerName = "Rudyard";
@@ -13,14 +14,15 @@ public class Main {
         int belief = 1;
         int discernment = 1;
 
-//        driven vs guided As you continue walking, you notice that the path begins to change to a rougher uneven gravel and you start to ask, is it your self-determination or your trust in guidance that keeps you going?
+//        driven vs guided As you continue walking, you notice that the path begins to change to a rougher uneven gravel road and you start to ask, is it your self-determination or your trust in guidance that keeps you going?
 //        guided vs found
 //        found vs driven
-        // To test
 
         //Game Logic
         String ansiGreen = "\u001B[38;2;106;171;115m";
         String ansiReset = "\u001B[0m";
+        String ansiBold = "\u001b[1m";
+        String[] fractions = {"▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"};
         int choice = 0;
         int choiceMax = 2;
         int result = 0;
@@ -29,7 +31,50 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
+        //Launch animation
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println("");
+        System.out.println("     loading:");
+
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [" + fractions[i] + "   ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [█" + fractions[i] + "  ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [██" + fractions[i] + " ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [███" + fractions[i] + "]");
+            Thread.sleep(100);
+        }
+
+        Thread.sleep(1500);
+
+        clearScreen();
+
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+        System.out.println("⊹⊱─────────────⊰⊹");
+
+        System.out.println("");
+        System.out.println("       Start");
+        System.out.println("   (press enter)");
+        scanner.nextLine();
+
         //Story introduction
+        displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel,ansiBold, ansiReset);
+
         System.out.println();
         System.out.println("It's dark, and you have been walking for so long through the silent night. As you take \none more tired step, you hear distant noises that start to sound like faint memories.");
         System.out.println();
@@ -39,24 +84,28 @@ public class Main {
         playerName = scanner.nextLine();
         System.out.println();
 
+        displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel,ansiBold, ansiReset);
+
         System.out.println("Hmm, " + ansiGreen + playerName + ansiReset + ". That does sound right.");
         System.out.println();
 
-        question = "That has a very masculine feel, doesn't it? \n1) Yes, it does. \n2) Not at all.";
-        result = displayQuestion(choice, choiceMax = 2, question, scanner, male);
+        question = "That has a very masculine feel, doesn't it? \n" + ansiBold + "1)" + ansiReset + " Yes, it does. \n" + ansiBold + "2)" + ansiReset + " Not at all.";
+        result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
 
         switch (result) {
             case 1:
                 break;
             case 2:
                 male = false;
+                playerHealth = playerHealth - 30;
+                healthBar = changeHealthBar(playerHealth, healthBar);
                 break;
         }
 
-        displayStats(playerHealth, location, tenacity, belief, discernment, playerLevel);
+        displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
     }
 
-    public static int displayQuestion(int choice, int choiceMax, String question, Scanner scanner, boolean male) {
+    public static int displayQuestion(int choice, int choiceMax, String question, Scanner scanner, int playerHealth, String healthBar, String location, int tenacity, int belief, int discernment, int playerLevel, String ansiBold, String ansiReset) {
 
         while (choice < 1 || choice > choiceMax) {
             System.out.println(question);
@@ -74,6 +123,7 @@ public class Main {
                 } else if (choice == 4 && choice <= choiceMax) {
 
                 } else {
+                    displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
                     System.out.println("Hmm... that is not clear.");
                     choice = 0;
                 }
@@ -89,13 +139,51 @@ public class Main {
         return choice;
     }
 
-    public static void displayStats(int playerHealth, String location, int tenacity, int belief, int discernment, int playerLevel){
+    public static void displayStats(int playerHealth, String healthBar, String location, int tenacity, int belief, int discernment, int playerLevel, String ansiBold, String ansiReset){
 
-        System.out.println("Level: " + playerLevel);
-        System.out.println("Health: " + playerHealth);
-        System.out.println("Stats: T-" + tenacity + ", B-" + belief + ", D-" + discernment);
-        System.out.println("Location: " + location);
+        clearScreen();
+        System.out.println("╔═══════════════════════╗");
+        System.out.println(ansiBold + "  Level: " + ansiReset + playerLevel);
+        System.out.println(ansiBold + "  Health: " + ansiReset + healthBar + " " + playerHealth + "%");
+        System.out.println(ansiBold + "  Stats: " + ansiReset + "T-" + tenacity + ", B-" + belief + ", D-" + discernment);
+        System.out.println(ansiBold + "  Location: " + ansiReset + location);
+        System.out.println("╚═══════════════════════╝");
         System.out.println();
+    }
+
+    public static String changeHealthBar (int playerHealth, String healthBar){
+
+        if (playerHealth == 100) {
+            healthBar = "██████████";
+        } else if (playerHealth == 90) {
+            healthBar = "█████████▒";
+        } else if (playerHealth == 80) {
+            healthBar = "████████▒▒";
+        } else if (playerHealth == 70) {
+            healthBar = "███████▒▒▒";
+        } else if (playerHealth == 60) {
+            healthBar = "██████▒▒▒▒";
+        } else if (playerHealth == 50) {
+            healthBar = "█████▒▒▒▒▒";
+        } else if (playerHealth == 40) {
+            healthBar = "████▒▒▒▒▒▒";
+        } else if (playerHealth == 30) {
+            healthBar = "███▒▒▒▒▒▒▒";
+        } else if (playerHealth == 20) {
+            healthBar = "██▒▒▒▒▒▒▒▒";
+        } else if (playerHealth == 10) {
+            healthBar = "█▒▒▒▒▒▒▒▒▒";
+        } else if (playerHealth == 0) {
+            healthBar = "▒▒▒▒▒▒▒▒▒▒";
+        }
+        return healthBar;
+    }
+
+    public static void clearScreen () {
+
+        System.out.print("\033[H");
+        System.out.print("\033[2J");
+        System.out.flush();
     }
 
 }
