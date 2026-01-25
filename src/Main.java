@@ -13,13 +13,11 @@ public class Main {
         int tenacity = 1;
         int belief = 1;
         int discernment = 1;
+        int love = 50;
 
-//        driven vs guided As you continue walking, you notice that the path begins to change to a rougher uneven gravel road and you start to ask, is it your self-determination or your trust in guidance that keeps you going?
-//        guided vs found
-//        found vs driven
+//        D vs T - Even when  your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking?
 
         //Game Logic
-        String ansiGreen = "\u001B[38;2;106;171;115m";
         String ansiReset = "\u001B[0m";
         String ansiBold = "\u001b[1m";
         String[] fractions = {"▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"};
@@ -32,51 +30,51 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         //Launch animation
-        System.out.println("⊹⊱─────────────⊰⊹");
-        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
-        System.out.println("⊹⊱─────────────⊰⊹");
-        System.out.println("");
-        System.out.println("     loading:");
-
-
-        for (int i = 0; i < 8; i++) {
-            System.out.print("\r     [" + fractions[i] + "   ]");
-            Thread.sleep(100);
-        }
-
-        for (int i = 0; i < 8; i++) {
-            System.out.print("\r     [█" + fractions[i] + "  ]");
-            Thread.sleep(100);
-        }
-
-        for (int i = 0; i < 8; i++) {
-            System.out.print("\r     [██" + fractions[i] + " ]");
-            Thread.sleep(100);
-        }
-
-        for (int i = 0; i < 8; i++) {
-            System.out.print("\r     [███" + fractions[i] + "]");
-            Thread.sleep(100);
-        }
-
-        Thread.sleep(1500);
-
-        clearScreen();
-
-        System.out.println("⊹⊱─────────────⊰⊹");
-        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
-        System.out.println("⊹⊱─────────────⊰⊹");
-
-        System.out.println("");
-        System.out.println("       Start");
-        System.out.println("   (press enter)");
-        scanner.nextLine();
+//        System.out.println("⊹⊱─────────────⊰⊹");
+//        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+//        System.out.println("⊹⊱─────────────⊰⊹");
+//        System.out.println("");
+//        System.out.println("     loading:");
+//
+//
+//        for (int i = 0; i < 8; i++) {
+//            System.out.print("\r     [" + fractions[i] + "   ]");
+//            Thread.sleep(100);
+//        }
+//
+//        for (int i = 0; i < 8; i++) {
+//            System.out.print("\r     [█" + fractions[i] + "  ]");
+//            Thread.sleep(100);
+//        }
+//
+//        for (int i = 0; i < 8; i++) {
+//            System.out.print("\r     [██" + fractions[i] + " ]");
+//            Thread.sleep(100);
+//        }
+//
+//        for (int i = 0; i < 8; i++) {
+//            System.out.print("\r     [███" + fractions[i] + "]");
+//            Thread.sleep(100);
+//        }
+//
+//        Thread.sleep(1500);
+//
+//        clearScreen();
+//
+//        System.out.println("⊹⊱─────────────⊰⊹");
+//        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+//        System.out.println("⊹⊱─────────────⊰⊹");
+//
+//        System.out.println("");
+//        System.out.println("       Start");
+//        System.out.println("   (press enter)");
+//        scanner.nextLine();
 
         //Story introduction
         displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel,ansiBold, ansiReset);
 
         System.out.println();
-        System.out.println("It's dark, and you have been walking for so long through the silent night. As you take \none more tired step, you hear distant noises that start to sound like faint memories.");
+        System.out.println("It's dark, and you have been walking for so long through the silent night. As you take one more tired step, you hear distant noises that start to sound like faint memories.");
         System.out.println();
 
         //Player questions
@@ -86,7 +84,7 @@ public class Main {
 
         displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel,ansiBold, ansiReset);
 
-        System.out.println("Hmm, " + ansiGreen + playerName + ansiReset + ". That does sound right.");
+        System.out.println("Hmm, " + ansiBold + playerName + ansiReset + ". That does sound right.");
         System.out.println();
 
         question = "That has a very masculine feel, doesn't it? \n" + ansiBold + "1)" + ansiReset + " Yes, it does. \n" + ansiBold + "2)" + ansiReset + " Not at all.";
@@ -103,6 +101,59 @@ public class Main {
         }
 
         displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+        question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, is it your self-determination or your trust in guidance that keeps you going? \n" + ansiBold + "1)" + ansiReset + " Self-determination. \n" + ansiBold + "2)" + ansiReset + " Trust.";
+        result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+
+        switch (result) {
+            case 1:
+                tenacity = tenacity + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 tenacity ✦)");
+                System.out.println();
+                break;
+            case 2:
+                belief = belief + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 belief ✦)");
+                System.out.println();
+                break;
+        }
+
+        question = "You have always had some sense of assurance in the direction you walk, even on the most difficult roads. Is it that though, or is your judgment setting the course? \n" + ansiBold + "1)" + ansiReset + " Assurance. \n" + ansiBold + "2)" + ansiReset + " Judgment.";
+        result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+
+        switch (result) {
+            case 1:
+                belief = belief + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 belief ✦)");
+                System.out.println();
+                break;
+            case 2:
+                discernment = discernment + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 discernment ✦)");
+                System.out.println();
+                break;
+        }
+
+        question = "Even when  your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking? \n" + ansiBold + "1)" + ansiReset + " Perception. \n" + ansiBold + "2)" + ansiReset + " Persistence.";
+        result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+
+        switch (result) {
+            case 1:
+                discernment = discernment + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 discernment ✦)");
+                System.out.println();
+                break;
+            case 2:
+                tenacity = tenacity + 1;
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
+                System.out.println("(✦ +1 tenacity ✦)");
+                System.out.println();
+                break;
+        }
     }
 
     public static int displayQuestion(int choice, int choiceMax, String question, Scanner scanner, int playerHealth, String healthBar, String location, int tenacity, int belief, int discernment, int playerLevel, String ansiBold, String ansiReset) {
@@ -129,7 +180,7 @@ public class Main {
                 }
 
             } else {
-                System.out.println();
+                displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
                 System.out.println("Hmm... that is not clear.");
                 scanner.next();
 
