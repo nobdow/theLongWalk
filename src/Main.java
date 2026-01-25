@@ -101,7 +101,7 @@ public class Main {
         }
 
         displayStats(playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
-        question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, is it your self-determination or your trust in guidance that keeps you going? \n" + ansiBold + "1)" + ansiReset + " Self-determination. \n" + ansiBold + "2)" + ansiReset + " Trust.";
+        question = "As you continue walking, you notice that the path begins to change to a rougher uneven gravel road, and you start to ask, is it your self-determination or your trust in guidance that keeps you going? \n\n" + ansiBold + "1)" + ansiReset + " Self-determination. \n" + ansiBold + "2)" + ansiReset + " Trust.";
         result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
 
         switch (result) {
@@ -119,7 +119,7 @@ public class Main {
                 break;
         }
 
-        question = "You have always had some sense of assurance in the direction you walk, even on the most difficult roads. Is it that though, or is your judgment setting the course? \n" + ansiBold + "1)" + ansiReset + " Assurance. \n" + ansiBold + "2)" + ansiReset + " Judgment.";
+        question = "You have always had some sense of assurance in the direction you walk, even on the most difficult roads. Is it that though, or is your judgment setting the course? \n\n" + ansiBold + "1)" + ansiReset + " Assurance. \n" + ansiBold + "2)" + ansiReset + " Judgment.";
         result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
 
         switch (result) {
@@ -137,7 +137,7 @@ public class Main {
                 break;
         }
 
-        question = "Even when  your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking? \n" + ansiBold + "1)" + ansiReset + " Perception. \n" + ansiBold + "2)" + ansiReset + " Persistence.";
+        question = "Even when your perception is telling you to stop, this journey is too difficult, do you listen to your persistence and keep walking? \n\n" + ansiBold + "1)" + ansiReset + " Perception. \n" + ansiBold + "2)" + ansiReset + " Persistence.";
         result = displayQuestion(choice, choiceMax = 2, question, scanner, playerHealth, healthBar, location, tenacity, belief, discernment, playerLevel, ansiBold, ansiReset);
 
         switch (result) {
