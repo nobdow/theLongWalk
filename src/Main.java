@@ -222,8 +222,8 @@ public class Main {
         healthBar = changeHealthBar(playerHealth, healthBar);
         System.out.println("╔═══════════════════════╗");
         System.out.println(ansiBold + "  Traits: " + ansiReset + "T-" + tenacity + ", B-" + belief + ", D-" + discernment);
-        System.out.println(ansiBold + "  Standing: " + ansiReset + "[────●────]");
         System.out.println(ansiBold + "  Health: " + ansiReset + healthBar + " " + playerHealth + "%");
+        System.out.println(ansiBold + "  Standing: " + ansiReset + "[────●────]");
         System.out.println("╚═══════════════════════╝");
         System.out.println();
     }
