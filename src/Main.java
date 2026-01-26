@@ -12,7 +12,7 @@ public class Main {
         static int belief = 1;
         static int discernment = 1;
         static int reputation = 5;
-        static int reputationBar = 5;
+        static String reputationBar = "[────●────]";
 
         //Player inventory
         static int rations = 1;
@@ -167,7 +167,7 @@ public class Main {
                     displayStats();
                     System.out.println("You walk for a little less than an hour before you collapse of exhaustion. The next morning you wake up feeling the pain of trying to push through).");
                     System.out.println();
-                    System.out.println("[✦ -20 Health ✦]");
+                    System.out.println("[✖ -20 Health ✖]");
                     checkStatus();
                 }
                 break;
@@ -283,75 +283,57 @@ public class Main {
 
         clearScreen();
         changeHealthBar();
+        changeReputation();
 
-        System.out.println("╔═══════════════════════╗");
+        System.out.println("╔═════════════════════════╗");
         System.out.println(ansiBold + "  Traits: " + ansiReset + "T-" + tenacity + ", B-" + belief + ", D-" + discernment);
         System.out.println(ansiBold + "  Health: " + ansiReset + healthBar + " " + playerHealth + "%");
-        System.out.println(ansiBold + "  Reputation: " + ansiReset + "[────●────]");
-        System.out.println("╚═══════════════════════╝");
+        System.out.println(ansiBold + "  Reputation: " + ansiReset + reputationBar);
+        System.out.println("╚═════════════════════════╝");
         System.out.println();
     }
 
-    public static void loseHealth(int changedHealth) {
-        playerHealth = playerHealth - changedHealth;
-        if (playerHealth <= 0) {
-            playerHealth = 0;
-        }
+    public static void loseHealth(int amount) {
+        if (playerHealth <= 0) return;
+        playerHealth = Math.max(0, playerHealth - amount);
     }
-    public static void gainHealth(int changedHealth) {
-        playerHealth = playerHealth + changedHealth;
-        if (playerHealth >= 100) {
-            playerHealth = 100;
-        }
+
+    public static void gainHealth(int amount) {
+        if (playerHealth >= 100) return;
+        playerHealth = Math.min(100, playerHealth + amount);
     }
 
     public static void changeHealthBar (){
 
-        if (playerHealth == 100) {
-            healthBar = "██████████";
-        } else if (playerHealth == 90) {
-            healthBar = "█████████▒";
-        } else if (playerHealth == 80) {
-            healthBar = "████████▒▒";
-        } else if (playerHealth == 70) {
-            healthBar = "███████▒▒▒";
-        } else if (playerHealth == 60) {
-            healthBar = "██████▒▒▒▒";
-        } else if (playerHealth == 50) {
-            healthBar = "█████▒▒▒▒▒";
-        } else if (playerHealth == 40) {
-            healthBar = "████▒▒▒▒▒▒";
-        } else if (playerHealth == 30) {
-            healthBar = "███▒▒▒▒▒▒▒";
-        } else if (playerHealth == 20) {
-            healthBar = "██▒▒▒▒▒▒▒▒";
-        } else if (playerHealth == 10) {
-            healthBar = "█▒▒▒▒▒▒▒▒▒";
-        } else if (playerHealth <= 0) {
-            healthBar = "▒▒▒▒▒▒▒▒▒▒";
+        String tempBar = "";
+        for (int i = 0; i < 10; i++) {
+            if(i < playerHealth / 10) {
+                tempBar = tempBar + "█";
+            } else tempBar =  tempBar + "▒";
         }
+        healthBar = tempBar;
     }
 
     public static void changeReputation (){
 
         if (reputation == 9) {
-            healthBar = "[────────●]";
+            reputationBar = "[────────●]";
         } else if (reputation == 8) {
-            healthBar = "[───────●─]";
+            reputationBar = "[───────●─]";
         } else if (reputation == 7) {
-            healthBar = "[──────●──]";
+            reputationBar = "[──────●──]";
         } else if (reputation == 6) {
-            healthBar = "[─────●───]";
+            reputationBar = "[─────●───]";
         } else if (reputation == 5) {
-            healthBar = "[────●────]";
+            reputationBar = "[────●────]";
         } else if (reputation == 4) {
-            healthBar = "[───●─────]";
+            reputationBar = "[───●─────]";
         } else if (reputation == 3) {
-            healthBar = "[──●──────]";
+            reputationBar = "[──●──────]";
         } else if (reputation == 2) {
-            healthBar = "[─●───────]";
+            reputationBar = "[─●───────]";
         } else if (reputation == 1) {
-            healthBar = "[●────────]";
+            reputationBar = "[●────────]";
         }
     }
 
