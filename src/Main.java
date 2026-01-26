@@ -221,7 +221,7 @@ public class Main {
                 checkStatus();
         }
     }
-
+    
     public static int displayQuestion(int choiceMax,String choice1, String choice2, String choice3, String choice4) {
 
         choice = 0;
