@@ -11,7 +11,8 @@ public class Main {
         static int tenacity = 1;
         static int belief = 1;
         static int discernment = 1;
-        static int love = 50;
+        static int reputation = 5;
+        static int reputationBar = 5;
 
         //Player inventory
         static int rations = 1;
@@ -328,6 +329,29 @@ public class Main {
             healthBar = "█▒▒▒▒▒▒▒▒▒";
         } else if (playerHealth <= 0) {
             healthBar = "▒▒▒▒▒▒▒▒▒▒";
+        }
+    }
+
+    public static void changeReputation (){
+
+        if (reputation == 9) {
+            healthBar = "[────────●]";
+        } else if (reputation == 8) {
+            healthBar = "[───────●─]";
+        } else if (reputation == 7) {
+            healthBar = "[──────●──]";
+        } else if (reputation == 6) {
+            healthBar = "[─────●───]";
+        } else if (reputation == 5) {
+            healthBar = "[────●────]";
+        } else if (reputation == 4) {
+            healthBar = "[───●─────]";
+        } else if (reputation == 3) {
+            healthBar = "[──●──────]";
+        } else if (reputation == 2) {
+            healthBar = "[─●───────]";
+        } else if (reputation == 1) {
+            healthBar = "[●────────]";
         }
     }
 
