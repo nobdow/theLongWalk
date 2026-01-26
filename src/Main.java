@@ -201,15 +201,16 @@ public class Main {
                     displayStats();
                     System.out.println("Looking around you spot a bush with little red berries but you do not remembering if they are safe to eat so you just start walking although you feel the pains of hunger.");
                     System.out.println();
-                    System.out.println("[✦ -10 Health ✦]");
+                    System.out.println("[✖ -10 Health ✖]");
                     checkStatus();
                 } else {
                     loseHealth(20);
                     displayStats();
                     System.out.println("Looking around you spot a bush with little red berries but you do not remember if they are safe to eat. Feeling the pains of hunger you try both the ripe and unripe ones anyway but they cause serious stomach distress.");
                     System.out.println();
-                    System.out.println("[✦ -20 Health ✦]");
-                    checkStatus();                }
+                    System.out.println("[✖ -20 Health ✖]");
+                    checkStatus();                
+                }
                 break;
             case 3:
                 loseHealth(10);
@@ -217,11 +218,11 @@ public class Main {
                 displayStats();
                 System.out.println("Getting going, you try to cover some distance before the sun gets too high but you feel the pains of hunger as you walk.");
                 System.out.println();
-                System.out.println("[✦ -10 Health ✦]");
+                System.out.println("[✖ -10 Health ✖]");
                 checkStatus();
         }
     }
-    
+
     public static int displayQuestion(int choiceMax,String choice1, String choice2, String choice3, String choice4) {
 
         choice = 0;
