@@ -1,7 +1,11 @@
 import javax.swing.text.FlowView;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
+
+        static Scanner scanner = new Scanner(System.in);
+        static ArrayList<String>  playerInventory = new ArrayList<>();
 
         // Player stat definitions
         static int playerHealth = 100;
@@ -13,9 +17,6 @@ public class Main {
         static int discernment = 1;
         static int reputation = 5;
         static String reputationBar = "[────●────]";
-
-        //Player inventory
-        static int rations = 1;
 
         //Game Logic
         static String ansiReset = "\u001B[0m";
@@ -29,7 +30,7 @@ public class Main {
         static String question = "";
         static int distance = 0;
 
-        static Scanner scanner = new Scanner(System.in);
+
 
     public static void main(String[] args) throws InterruptedException {
 
@@ -179,11 +180,12 @@ public class Main {
 
         question = "Rummaging through your backpack, you find your last pack of rations. Do you...";
         result = displayQuestion(3,"Eat it now and start walking", "Look around for another option [Discernment]", "Push on without eating", "");
+        playerInventory.add("rations");
 
         switch (result) {
             case 1:
                 distance = distance + 1;
-                rations = 0;
+                playerInventory.remove("rations");
                 displayStats();
                 System.out.println("After quickly finishing off the remaining food, you depart attempting to make progress before the sun gets too high.");
                 checkStatus();
