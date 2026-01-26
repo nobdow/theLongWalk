@@ -36,52 +36,55 @@ public class Main {
 
 
         //Launch animation
-//        System.out.print(ansiHide);
-//        System.out.println("⊹⊱─────────────⊰⊹");
-//        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
-//        System.out.println("⊹⊱─────────────⊰⊹");
-//        System.out.println("");
-//        System.out.println("     loading:");
-//
-//
-//        for (int i = 0; i < 8; i++) {
-//            System.out.print("\r     [" + fractions[i] + "   ]");
-//            Thread.sleep(100);
-//        }
-//
-//        for (int i = 0; i < 8; i++) {
-//            System.out.print("\r     [█" + fractions[i] + "  ]");
-//            Thread.sleep(100);
-//        }
-//
-//        for (int i = 0; i < 8; i++) {
-//            System.out.print("\r     [██" + fractions[i] + " ]");
-//            Thread.sleep(100);
-//        }
-//
-//        for (int i = 0; i < 8; i++) {
-//            System.out.print("\r     [███" + fractions[i] + "]");
-//            Thread.sleep(100);
-//        }
-//
-//        Thread.sleep(1500);
-//
-//        clearScreen();
-//
-//        System.out.println("⊹⊱─────────────⊰⊹");
-//        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
-//        System.out.println("⊹⊱─────────────⊰⊹");
-//
-//        System.out.println("");
-//        System.out.println("       Start");
-//        System.out.println("   (press enter)");
-//        scanner.nextLine();
+        System.out.print(ansiHide);
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println("");
+        System.out.println("     loading:");
+
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [" + fractions[i] + "   ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [█" + fractions[i] + "  ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [██" + fractions[i] + " ]");
+            Thread.sleep(100);
+        }
+
+        for (int i = 0; i < 8; i++) {
+            System.out.print("\r     [███" + fractions[i] + "]");
+            Thread.sleep(100);
+        }
+
+        Thread.sleep(1000);
+
+        clearScreen();
+
+        System.out.println("⊹⊱─────────────⊰⊹");
+        System.out.println(ansiBold + "   THE LONG WALK" + ansiReset);
+        System.out.println("⊹⊱─────────────⊰⊹");
+
+        System.out.println("");
+        System.out.println("       Start");
+        System.out.println("   (press enter)");
+        scanner.nextLine();
 
         //Story introduction
-        displayStats();
+        clearScreen();
 
         System.out.print(ansiShow);
-        System.out.println("It's dark, and you have been walking for so long through the silent night. As you take one more tired step, you hear distant noises that start to sound like faint memories.");
+        System.out.println("The West Riding, Yorkshire");
+        System.out.println("Circa 1820");
+        System.out.println();
+        System.out.println("...It's dark, and you have been walking for so long through the silent night with only the dim light from your lanthorn. As you take one more tired step, you hear distant noises that start to sound like faint memories.");
         System.out.println();
 
         //Player questions
@@ -209,7 +212,7 @@ public class Main {
                     System.out.println("Looking around you spot a bush with little red berries but you do not remember if they are safe to eat. Feeling the pains of hunger you try both the ripe and unripe ones anyway but they cause serious stomach distress.");
                     System.out.println();
                     System.out.println("[✖ -20 Health ✖]");
-                    checkStatus();                
+                    checkStatus();
                 }
                 break;
             case 3:
